@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Capacidade do Bondinho</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input {
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #resultado {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+        .pode-ir {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .nao-pode-ir {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Verificador de Capacidade do Bondinho</h1>
+        <p>Capacidade: 30 pessoas (incluindo 8 professores fixos)</p>
+        
+        <div class="input-group">
+            <label for="alunos">Quantidade de Alunos:</label>
+            <input type="number" id="alunos" min="0">
+        </div>
+        
+        <div class="input-group">
+            <label for="monitores">Quantidade de Monitores:</label>
+            <input type="number" id="monitores" min="0">
+        </div>
+        
+        <button onclick="verificar()">Verificar</button>
+        
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function verificar() {
+            // Obter os valores dos inputs
+            const alunos = parseInt(document.getElementById('alunos').value) || 0;
+            const monitores = parseInt(document.getElementById('monitores').value) || 0;
+            const professores = 8;
+
+            // Calcular o total
+            const total = alunos + monitores + professores;
+
+            // Obter o elemento de resultado
+            const resultadoElemento = document.getElementById('resultado');
+
+            // Verificar a capacidade
+            if (total <= 30) {
+                resultadoElemento.innerHTML = "✅ Pode ir!";
+                resultadoElemento.className = 'pode-ir';
+            } else {
+                resultadoElemento.innerHTML = "❌ Não pode ir!";
+                resultadoElemento.className = 'nao-pode-ir';
+            }
+
+            // Mostrar o resultado
+            resultadoElemento.style.display = 'block';
+
+            // Adicionar detalhes
+            resultadoElemento.innerHTML += `<br><small>Total: ${total} pessoas (${alunos} alunos + ${monitores} monitores + ${professores} professores)</small>`;
+        }
+    </script>
+</body>
+</html>
